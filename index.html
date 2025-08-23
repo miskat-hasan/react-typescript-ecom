@@ -16,6 +16,24 @@
       rel="stylesheet"
     />
 
+    <!-- Slick Slider css -->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"
+    />
+
+    <!-- wow animation -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+
     <script>
       tailwind.config = {
         theme: {
@@ -52,41 +70,53 @@
       };
     </script>
   </head>
-  <body class="bg-[#000510] text-white font-sans">
+  <body class="bg-[#000510] text-white font-sans overflow-x-hidden">
     <main
-      class="mx-auto flex flex-col gap-8 bg-[#000510] h-full max-w-[1400px]"
+      class="mx-auto flex flex-col gap-8 bg-[#000510] h-full max-w-[1400px] overflow-hidden"
     >
       <section
         class="hero bg-[url('images/bg/bg-gradient-1.png')] h-full w-full bg-cover bg-center"
       >
         <!-- Navbar -->
         <header
-          class="w-full fixed top-0 left-0 z-50 border-b border-gray-700 backdrop-blur-sm"
+          id="navbar"
+          class="w-full z-[9999] fixed top-0 py-7 transition-all"
         >
           <div
-            class="max-w-7xl mx-auto flex items-center justify-between py-4 px-6 lg:px-20"
+            class="max-w-7xl mx-auto flex items-center justify-between px-6 lg:px-20"
           >
             <!-- Logo -->
-            <div class="flex items-center space-x-2">
-              <span class="text-white text-2xl">✦</span>
-              <h1 class="text-xl font-bold">
-                Cryp<span class="text-primary">go</span>
-              </h1>
+            <div class="max-sm:w-36">
+              <img src="images/logo.svg" alt="Crypgo Logo" />
             </div>
 
             <!-- Nav Menu (Desktop) -->
-            <nav class="hidden md:flex space-x-8 text-gray-300 font-medium">
+            <nav
+              class="hidden lg:flex space-x-8 text-gray-300 font-medium text-lg"
+            >
               <a href="#" class="hover:text-primary transition">Buy & Sell</a>
               <a href="#" class="hover:text-primary transition">Services</a>
               <a href="#" class="hover:text-primary transition">Discover</a>
               <a href="#" class="hover:text-primary transition">Resources</a>
               <a href="#" class="hover:text-primary transition">Blog</a>
             </nav>
-
+            <!-- sign in & sign up buttons -->
+            <div class="flex items-center space-x-4 max-lg:hidden">
+              <a
+                href="#"
+                class="border border-primary text-primary px-4 py-2 rounded-md hover:bg-primary hover:text-black transition"
+                >Sign In</a
+              >
+              <a
+                href="#"
+                class="bg-primary text-black px-4 py-2 rounded-md hover:bg-transparent border border-primary hover:text-primary transition"
+                >Sign Up</a
+              >
+            </div>
             <!-- Mobile Menu Button -->
             <button
               id="menu-btn"
-              class="md:hidden text-gray-300 text-2xl focus:outline-none"
+              class="lg:hidden text-gray-300 text-2xl focus:outline-none"
             >
               <i id="menu-icon" class="fa-solid fa-bars"></i>
             </button>
@@ -109,26 +139,40 @@
 
         <!-- Hero Section -->
         <section
-          class="relative min-h-screen flex flex-col lg:flex-row px-24 max-lg:px-14 max-sm:px-5 pt-16 lg:pt-20"
+          class="relative grid lg:grid-cols-12 px-24 max-lg:px-14 max-sm:px-5 pt-16 lg:pt-20 mt-28 lg:mt-36"
         >
           <!-- Left Content -->
-          <div class="space-y-6 py-10 basis-1/2 max-w-xl animate-fadeInUp">
-            <div class="flex items-center space-x-3">
+          <div
+            class="space-y-6 col-span-12 lg:col-span-5 animate-fadeInUp max-lg:flex flex-col items-center lg:items-start max-lg:text-center mt-8"
+          >
+            <div class="flex items-center space-x-4">
               <img src="images/icon/bit-wallet.png" alt="" />
-              <span class="text-gray-300 text-xl"
+              <span class="text-gray-300 text-xl lg:text-2xl"
                 >Crypto On The <span class="text-primary">Go</span></span
               >
             </div>
             <h1
-              class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[50px] sm:leading-[60px] lg:leading-[75px]"
+              class="text-5xl max-sm:font-meduim sm:text-6xl lg:text-7xl font-semibold lg:leading-[95px] pb-6 max-w-[600px]"
             >
-              Buy and <br />
-              Sell Bitcoin <br />
-              and Crypto!
+              Buy and Sell
+              <span class="text-primary">Crypto </span>of your
+              <span class="text-primary">choice</span>!
             </h1>
-
+            <!-- CTA buttons -->
+            <div class="flex space-x-6">
+              <a
+                href="#"
+                class="bg-primary text-black px-6 py-2 text-lg font-medium rounded-md hover:bg-transparent border border-primary hover:text-primary transition"
+                >Buy Crypto</a
+              >
+              <a
+                href="#"
+                class="border border-primary text-primary px-6 py-2 text-lg font-medium rounded-md hover:bg-primary hover:text-black transition"
+                >Sell Crypto</a
+              >
+            </div>
             <!-- Email form -->
-            <div
+            <!-- <div
               class="flex items-center bg-card rounded-xl overflow-hidden max-w-md"
             >
               <input
@@ -139,30 +183,28 @@
               <button class="bg-primary text-black font-semibold px-6 py-3">
                 Send
               </button>
-            </div>
+            </div> -->
 
             <!-- App Links -->
-            <div class="flex space-x-6 pt-4">
+            <div class="flex space-x-6 pt-9">
               <img
-                src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
-                class="h-12"
+                src="images/playstore.png"
+                class="h-10 lg:h-16"
                 alt="Google Play"
               />
               <img
-                src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg"
-                class="h-12"
+                src="images/applestore.png"
+                class="h-10 lg:h-16"
                 alt="App Store"
               />
             </div>
           </div>
 
           <!-- Right Content (Phone with floating cards) -->
-          <div class="mt-12 basis-1/2 lg:mt-0 animate-float relative">
-            <img
-              src="images/hero-banner.png"
-              alt="Phone Mockup"
-              class="w-[280px lg:max-w-[560px]"
-            />
+          <div class="relative col-span-7 lg:block hidden">
+            <div class="ml-20 -mr-64 -mt-20">
+              <img src="images/banner-image.png" alt="Phone Mockup" class="" />
+            </div>
 
             <!-- Floating Card -->
             <!-- <div
@@ -193,59 +235,93 @@
 
       <section class="relative">
         <!-- Crypto Prices -->
-        <section
-          class="px-6 lg:px-20 pb-12 lg:pb-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
-        >
-          <!-- Card Example -->
-          <div
-            class="relative rounded-2xl p-[1px] bg-gradient-to-tr from-primary via-purple-500 to-pink-500 hover:scale-105 transition"
-          >
-            <div class="bg-card rounded-2xl p-5 h-full">
-              <div class="flex items-center space-x-2">
-                <i class="fa-brands fa-bitcoin text-yellow-500 text-2xl"></i>
-                <span class="font-semibold">Bitcoin</span>
+        <section class="px-6 lg:px-20 pb-12 lg:pb-20 max-lg:mt-6 lg:-mt-20">
+          <div class="card-slider flex flex-wrap gap-6">
+            <!-- Card Example -->
+            <div class="relative rounded-2xl p-[1px] mx-3">
+              <div class="bg-card rounded-2xl p-5 h-full">
+                <div class="flex items-center space-x-5">
+                  <div>
+                    <img src="images/icon/Cryptocurrency.svg" alt="" />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <h6 class="font-semibold text-lg">Bitcoin</h6>
+                    <p class="text-xs">BTC/USD</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between mt-6">
+                  <p class="font-bold">$6,1504.54</p>
+                  <p class="text-red-500 text-xs">$421.04 (-4.3%)</p>
+                </div>
               </div>
-              <p class="mt-3 text-lg font-bold">$6,1504.54</p>
-              <p class="text-red-400 text-sm">-421.04 (-4.3%)</p>
             </div>
-          </div>
-
-          <div
-            class="relative rounded-2xl p-[1px] bg-gradient-to-tr from-primary via-blue-500 to-indigo-500 hover:scale-105 transition"
-          >
-            <div class="bg-card rounded-2xl p-5 h-full">
-              <div class="flex items-center space-x-2">
-                <i class="fa-brands fa-ethereum text-indigo-400 text-2xl"></i>
-                <span class="font-semibold">Ethereum</span>
+            <div class="relative rounded-2xl p-[1px] mx-3">
+              <div class="bg-card rounded-2xl p-5 h-full">
+                <div class="flex items-center space-x-5">
+                  <div>
+                    <img src="images/icon/Cryptocurrency-2.svg" alt="" />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <h6 class="font-semibold text-lg">Bitcoin</h6>
+                    <p class="text-xs">BTC/USD</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between mt-6">
+                  <p class="font-bold">$6,1504.54</p>
+                  <p class="text-red-500 text-xs">$421.04 (-4.3%)</p>
+                </div>
               </div>
-              <p class="mt-3 text-lg font-bold">$6,1504.54</p>
-              <p class="text-red-400 text-sm">-421.04 (-4.3%)</p>
             </div>
-          </div>
-
-          <div
-            class="relative rounded-2xl p-[1px] bg-gradient-to-tr from-primary via-orange-500 to-red-500 hover:scale-105 transition"
-          >
-            <div class="bg-card rounded-2xl p-5 h-full">
-              <div class="flex items-center space-x-2">
-                <i class="fa-solid fa-coins text-orange-400 text-2xl"></i>
-                <span class="font-semibold">Bitcoin Cash</span>
+            <div class="relative rounded-2xl p-[1px] mx-3">
+              <div class="bg-card rounded-2xl p-5 h-full">
+                <div class="flex items-center space-x-5">
+                  <div>
+                    <img src="images/icon/Cryptocurrency-3.svg" alt="" />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <h6 class="font-semibold text-lg">Bitcoin</h6>
+                    <p class="text-xs">BTC/USD</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between mt-6">
+                  <p class="font-bold">$6,1504.54</p>
+                  <p class="text-red-500 text-xs">$421.04 (-4.3%)</p>
+                </div>
               </div>
-              <p class="mt-3 text-lg font-bold">$6,1504.54</p>
-              <p class="text-red-400 text-sm">-421.04 (-4.3%)</p>
             </div>
-          </div>
-
-          <div
-            class="relative rounded-2xl p-[1px] bg-gradient-to-tr from-primary via-gray-400 to-white hover:scale-105 transition"
-          >
-            <div class="bg-card rounded-2xl p-5 h-full">
-              <div class="flex items-center space-x-2">
-                <i class="fa-solid fa-circle text-gray-400 text-2xl"></i>
-                <span class="font-semibold">Litecoin</span>
+            <div class="relative rounded-2xl p-[1px] mx-3">
+              <div class="bg-card rounded-2xl p-5 h-full">
+                <div class="flex items-center space-x-5">
+                  <div>
+                    <img src="images/icon/Cryptocurrency-4.svg" alt="" />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <h6 class="font-semibold text-lg">Bitcoin</h6>
+                    <p class="text-xs">BTC/USD</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between mt-6">
+                  <p class="font-bold">$6,1504.54</p>
+                  <p class="text-red-500 text-xs">$421.04 (-4.3%)</p>
+                </div>
               </div>
-              <p class="mt-3 text-lg font-bold">$6,1504.54</p>
-              <p class="text-red-400 text-sm">-421.04 (-4.3%)</p>
+            </div>
+            <div class="relative rounded-2xl p-[1px] mx-3">
+              <div class="bg-card rounded-2xl p-5 h-full">
+                <div class="flex items-center space-x-5">
+                  <div>
+                    <img src="images/icon/Cryptocurrency.svg" alt="" />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <h6 class="font-semibold text-lg">Bitcoin</h6>
+                    <p class="text-xs">BTC/USD</p>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between mt-6">
+                  <p class="font-bold">$6,1504.54</p>
+                  <p class="text-red-500 text-xs">$421.04 (-4.3%)</p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -261,9 +337,9 @@
         <section
           class="flex max-lg:flex-col px-24 max-lg:px-14 max-sm:px-5 py-12 lg:py-20 max-lg:gap-14 items-center"
         >
-          <div class="basis-1/2">
+          <div class="basis-1/2 wow animate__animated animate__fadeInUp">
             <p class="text-lg">
-              Work with <span class="text-[#99E39E]">us</span>
+              Work with <span class="text-primary">us</span>
             </p>
             <h2 class="text-4xl mt-6 mb-12">
               Successfully launch your blockchain project.
@@ -332,7 +408,7 @@
         <!-- heading section -->
         <div class="flex flex-col items-center">
           <p class="text-center text-lg">
-            Development <span class="text-[#99E39E]">timeline</span>
+            Development <span class="text-primary">timeline</span>
           </p>
           <h2
             class="max-lg:text-2xl text-4xl mt-6 mb-12 text-center max-w-[50rem]"
@@ -429,7 +505,7 @@
       </section>
 
       <!-- cryptocurrency portfolio -->
-      <section class="relative px-24 max-lg:px-14 max-sm:px-5 py-12 lg:py-20">
+      <section class="relative px-24 max-lg:px-14 max-sm:px-5">
         <!-- large banner -->
         <div
           class="relative max-w-[1000px] mx-auto border-2 border-[#737373]/[28%] rounded-2xl bg-[#0C1017] overflow-hidden"
@@ -438,49 +514,58 @@
             <img src="images/icon/star.svg" alt="" class="w-full" />
           </div>
           <div
-            class="flex items-center justify-between gap-2 p-3 sm:px-10 sm:py-8"
+            class="flex max-sm:flex-col items-center justify-between gap-5 max-sm:text-center sm:gap-2 p-3 sm:px-10 sm:py-8"
           >
             <div>
-              <h2 class="text-lg lg:text-3xl mb-4">
-                Powered by the Cryp<span class="text-[#99E39E]">go</span>
+              <h2 class="text-2xl lg:text-3xl mb-4">
+                Powered by the Cryp<span class="text-primary">go</span>
                 Platform
               </h2>
-              <p class="text-sm text-neutral-500 max-w-[400px]">
+              <p class="text-neutral-500 max-w-[400px]">
                 Our products empower people to have safer and more trustworthy
                 experiences.
               </p>
             </div>
             <div>
               <button
-                class="bg-[#99E39E] text-black max-sm:text-sm font-medium max-sm:px-3 px-6 text-nowrap py-3 rounded-lg lg:w-[200px]"
+                class="bg-primary text-black max-sm:text-sm font-medium max-sm:px-3 px-6 text-nowrap py-3 rounded-lg lg:w-[200px]"
               >
                 Get Started
               </button>
             </div>
           </div>
         </div>
-        <div></div>
+        <!-- background gradient image-2 -->
+        <div>
+          <img
+            src="images/bg/bg-gradient-2.png"
+            alt=""
+            class="absolute -top-[50rem] left-0"
+          />
+        </div>
       </section>
 
       <!-- cryptocurrency portfolio section -->
       <section
-        class="flex max-lg:flex-col-reverse px-24 max-lg:px-14 max-sm:px-5 py-12 lg:py-20 items-center"
+        class="flex gap-8 max-lg:flex-col-reverse px-24 max-lg:px-14 max-sm:px-5 py-12 lg:py-20 items-center"
       >
         <div class="basis-1/2">
           <img src="images/img-portfolio.png" alt="" />
         </div>
         <div class="basis-1/2">
-          <h6>Cryptocurrency <span class="text-[#99E39E]">Portfolio</span></h6>
+          <h6 class="text-lg">
+            Cryptocurrency <span class="text-primary">Portfolio</span>
+          </h6>
           <h2 class="max-lg:text-2xl text-4xl my-5 max-w-[50rem]">
             Create your cryptocurrency portfolio today
           </h2>
-          <p class="text-sm text-neutral-500 max-w-[400px]">
+          <p class="text-neutral-500 max-w-[400px]">
             Our products empower people to have safer and more trustworthy
             experiences.
           </p>
           <div class="mt-3 inline-block">
             <div class="flex items-center gap-4 py-3">
-              <div class="bg-[#99E39E]/20 p-3 rounded-full">
+              <div class="bg-primary/20 p-3 rounded-full">
                 <img
                   src="images/icon/bitcoin.svg"
                   alt="bitcoin"
@@ -492,7 +577,7 @@
             <div
               class="flex items-center gap-4 border-y border-neutral-800 py-3"
             >
-              <div class="bg-[#99E39E]/20 p-3 rounded-full">
+              <div class="bg-primary/20 p-3 rounded-full">
                 <img
                   src="images/icon/secure-shield.svg"
                   alt="bitcoin"
@@ -502,7 +587,7 @@
               <h5 class="text-lg">Vault protection</h5>
             </div>
             <div class="flex items-center gap-4 py-3">
-              <div class="bg-[#99E39E]/20 p-3 rounded-full">
+              <div class="bg-primary/20 p-3 rounded-full">
                 <img
                   src="images/icon/booking.svg"
                   alt="bitcoin"
@@ -520,7 +605,7 @@
         class="flex max-lg:flex-col px-24 max-lg:px-14 max-sm:px-5 py-12 lg:py-20 items-center"
       >
         <div class="basis-1/2">
-          <h6 class="text-[#99E39E]">Upgrade</h6>
+          <h6 class="text-primary text-lg">Upgrade</h6>
           <h2 class="max-lg:text-2xl text-4xl my-5 max-w-[50rem]">
             Upgrade Your Storage Layer
           </h2>
@@ -571,11 +656,12 @@
         <section class="relative px-24 max-lg:px-14 max-sm:px-5 py-12 lg:py-20">
           <!-- heading section -->
           <div class="flex flex-col items-center">
-            <h6>Always By <span class="text-[#99E39E]">your side</span></h6>
-            <span class="w-6 h-[2px] bg-[#99E39E] my-4"></span>
+            <h6 class="text-lg">
+              Always By <span class="text-primary">your side</span>
+            </h6>
+            <span class="w-6 h-[2px] bg-primary my-4"></span>
             <h2 class="max-lg:text-2xl text-4xl max-w-[50rem]">
-              Be the first to use our Cryp<span class="text-[#99E39E]">go</span
-              >!
+              Be the first to use our Cryp<span class="text-primary">go</span>!
             </h2>
           </div>
           <!-- support cards -->
@@ -591,21 +677,21 @@
 
             <!-- content -->
             <div
-              class="flex max-sm:flex-col items-center justify-around gap-8 px-10 py-14"
+              class="flex max-sm:flex-col items-end justify-around gap-8 px-10 py-12"
             >
               <div class="text-center">
                 <div
-                  class="inline-block items-center justify-center bg-[#99E39E]/20 backdrop-blur-sm p-3 rounded-full lg:mb-4"
+                  class="inline-block items-center justify-center bg-primary/20 backdrop-blur-sm p-3 rounded-full lg:mb-3"
                 >
                   <img
                     src="images/icon/customer-service.svg"
                     alt="customer-service"
-                    class="w-7 h-7"
+                    class="w-9 h-9"
                   />
                 </div>
                 <div>
-                  <h4 class="text-xl mb-2">24/7 Support</h4>
-                  <p class="text-sm text-neutral-500 max-w-[230px]">
+                  <h4 class="text-2xl mb-2">24/7 Support</h4>
+                  <p class="text- text-neutral-500 max-w-[250px]">
                     Need help? Get your requests solved quickly via support
                     team.
                   </p>
@@ -613,17 +699,17 @@
               </div>
               <div class="text-center">
                 <div
-                  class="inline-block items-center justify-center bg-[#99E39E]/20 backdrop-blur-sm p-3 rounded-full lg:mb-10 lg:-mt-6"
+                  class="inline-block items-center justify-center bg-primary/20 backdrop-blur-sm p-3 rounded-full lg:mb-8 lg:-mt-6"
                 >
                   <img
                     src="images/icon/communities.svg"
                     alt="customer-service"
-                    class="w-7 h-7"
+                    class="w-9 h-9"
                   />
                 </div>
                 <div>
-                  <h4 class="text-xl mb-2">Community</h4>
-                  <p class="text-sm text-neutral-500 max-w-[230px]">
+                  <h4 class="text-2xl mb-2">Community</h4>
+                  <p class="text- text-neutral-500 max-w-[250px]">
                     Need help? Get your requests solved quickly via support
                     team.
                   </p>
@@ -631,17 +717,17 @@
               </div>
               <div class="text-center">
                 <div
-                  class="inline-block items-center justify-center bg-[#99E39E]/20 backdrop-blur-sm p-3 rounded-full lg:mb-4"
+                  class="inline-block items-center justify-center bg-primary/20 backdrop-blur-sm p-3 rounded-full lg:mb-3"
                 >
                   <img
                     src="images/icon/cap.svg"
                     alt="customer-service"
-                    class="w-7 h-7"
+                    class="w-9 h-9"
                   />
                 </div>
                 <div>
-                  <h4 class="text-xl mb-2">Academy</h4>
-                  <p class="text-sm text-neutral-500 max-w-[230px]">
+                  <h4 class="text-2xl mb-2">Academy</h4>
+                  <p class="text- text-neutral-500 max-w-[250px]">
                     Need help? Get your requests solved quickly via support
                     team.
                   </p>
@@ -655,13 +741,161 @@
           <img
             src="images/bg/bg-gradient-2.png"
             alt=""
-            class="absolute size-[600px] top-0"
+            class="absolute -top-[30rem] left-0"
           />
         </div>
       </section>
       <!-- footer section -->
+      <footer class="py-10 px-6 md:px-20 lg:px-32">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <!-- Logo & Social -->
+          <div>
+            <!-- Logo -->
+            <div class="max-sm:w-36">
+              <img src="images/logo.svg" alt="Crypgo Logo" />
+            </div>
+            <div class="flex gap-6 mt-4 text-2xl">
+              <a href="#" class="hover:text-green-500"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="#" class="hover:text-green-500"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="hover:text-green-500"
+                ><i class="fab fa-twitter"></i
+              ></a>
+            </div>
+            <p class="mt-6 text-lg text-gray-400">2024 Copright | Crypgo</p>
+          </div>
+
+          <!-- Links -->
+          <div>
+            <h3 class="text-white font-semibold mb-4 text-xl">Links</h3>
+            <ul class="space-y-2 text-lg">
+              <li>
+                <a href="#buySell" class="hover:text-green-500">Buy & Sell</a>
+              </li>
+              <li>
+                <a href="#DevelopmentTime" class="hover:text-green-500"
+                  >Services</a
+                >
+              </li>
+              <li>
+                <a href="#discover" class="hover:text-green-500">Discover</a>
+              </li>
+              <li>
+                <a href="#Resources" class="hover:text-green-500">Resources</a>
+              </li>
+              <li>
+                <a href="javascript:void(0)" class="hover:text-green-500"
+                  >Blog</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Information -->
+          <div>
+            <h3 class="text-white font-semibold mb-4 text-xl">Information</h3>
+            <ul class="space-y-2 text-lg">
+              <li>
+                <a href="javascript:void(0)" class="hover:text-green-500"
+                  >Terms</a
+                >
+              </li>
+              <li>
+                <a href="javascript:void(0)" class="hover:text-green-500"
+                  >Disclosures</a
+                >
+              </li>
+              <li>
+                <a href="javascript:void(0)" class="hover:text-green-500"
+                  >Site Map</a
+                >
+              </li>
+              <li>
+                <a href="javascript:void(0)" class="hover:text-green-500"
+                  >Latest News</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Subscribe -->
+          <div>
+            <h3 class="text-white font-semibold mb-4 text-xl">Subscribe</h3>
+            <p class="text-gray-400 mb-4">
+              Subscribe to get the latest news from us
+            </p>
+            <form
+              class="flex items-center bg-transparent border border-gray-600 rounded-lg overflow-hidden"
+            >
+              <input
+                type="email"
+                placeholder="Enter Email"
+                class="w-full px-4 py-3 bg-transparent text-white outline-none"
+              />
+              <button
+                type="submit"
+                class="px-4 py-2 text-primary hover:text-primary/80"
+              >
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </footer>
     </main>
 
+    <!-- jQuery -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+    <!-- Slick Slider js -->
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script
+      type="text/javascript"
+      src="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"
+    ></script>
+
+    <!-- wow animation js  -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    <script>
+      $(document).ready(function () {
+        $(".card-slider").slick({
+          // Slick settings go here
+          infinite: true,
+          slidesToShow: 4,
+          slidesToScroll: 1,
+          autoplay: true,
+          autoplaySpeed: 3000,
+          arrows: false,
+          responsive: [
+            {
+              breakpoint: 1024,
+              settings: {
+                slidesToShow: 3,
+              },
+            },
+            {
+              breakpoint: 600,
+              settings: {
+                slidesToShow: 2,
+              },
+            },
+            {
+              breakpoint: 480,
+              settings: {
+                slidesToShow: 1,
+              },
+            },
+            // You can unslick at a given breakpoint now by adding:
+            // settings: "unslick"
+            // instead of a settings object
+          ],
+        });
+      });
+    </script>
     <script src="script.js"></script>
   </body>
 </html>
