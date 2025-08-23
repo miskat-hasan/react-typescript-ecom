@@ -28,12 +28,10 @@
       href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"
     />
 
-    <!-- wow animation -->
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
-    />
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
 
+    <!-- tailwind css scripts -->
     <script>
       tailwind.config = {
         theme: {
@@ -143,7 +141,8 @@
         >
           <!-- Left Content -->
           <div
-            class="space-y-6 col-span-12 lg:col-span-5 animate-fadeInUp max-lg:flex flex-col items-center lg:items-start max-lg:text-center mt-8"
+            data-aos="fade-right"
+            class="space-y-6 col-span-12 lg:col-span-5 max-lg:flex flex-col items-center lg:items-start max-lg:text-center mt-8"
           >
             <div class="flex items-center space-x-4">
               <img src="images/icon/bit-wallet.png" alt="" />
@@ -201,7 +200,7 @@
           </div>
 
           <!-- Right Content (Phone with floating cards) -->
-          <div class="relative col-span-7 lg:block hidden">
+          <div data-aos="fade-left" class="relative col-span-7 lg:block hidden">
             <div class="ml-20 -mr-64 -mt-20">
               <img src="images/banner-image.png" alt="Phone Mockup" class="" />
             </div>
@@ -337,7 +336,7 @@
         <section
           class="flex max-lg:flex-col px-24 max-lg:px-14 max-sm:px-5 py-12 lg:py-20 max-lg:gap-14 items-center"
         >
-          <div class="basis-1/2 wow animate__animated animate__fadeInUp">
+          <div data-aos="fade-up" data-aos-offset="0" class="basis-1/2">
             <p class="text-lg">
               Work with <span class="text-primary">us</span>
             </p>
@@ -389,7 +388,11 @@
               </div>
             </div>
           </div>
-          <div class="basis-1/2 flex items-end justify-center">
+          <div
+            data-aos="fade-down"
+            data-aos-offset="0"
+            class="basis-1/2 flex items-end justify-center"
+          >
             <img
               src="images/work-with-us.png"
               alt=""
@@ -406,7 +409,11 @@
           <img src="images/bg/bg-gradient-3.png" alt="" />
         </div>
         <!-- heading section -->
-        <div class="flex flex-col items-center">
+        <div
+          data-aos="fade-down"
+          data-aos-offset="-100"
+          class="flex flex-col items-center"
+        >
           <p class="text-center text-lg">
             Development <span class="text-primary">timeline</span>
           </p>
@@ -418,7 +425,11 @@
           </h2>
         </div>
         <!-- mobile frame image -->
-        <div class="flex justify-center">
+        <div
+          data-aos="zoom-in"
+          data-aos-offset="-50"
+          class="flex justify-center"
+        >
           <div class="relative flex items-center justify-center w-[40rem]">
             <img src="images/development-timeline.png" alt="" class="w-full" />
             <!-- timeline texts -->
@@ -549,10 +560,10 @@
       <section
         class="flex gap-8 max-lg:flex-col-reverse px-24 max-lg:px-14 max-sm:px-5 py-12 lg:py-20 items-center"
       >
-        <div class="basis-1/2">
+        <div data-aos="fade-down" data-aos-offset="0" class="basis-1/2">
           <img src="images/img-portfolio.png" alt="" />
         </div>
-        <div class="basis-1/2">
+        <div data-aos="fade-up" data-aos-offset="0" class="basis-1/2">
           <h6 class="text-lg">
             Cryptocurrency <span class="text-primary">Portfolio</span>
           </h6>
@@ -604,7 +615,7 @@
       <section
         class="flex max-lg:flex-col px-24 max-lg:px-14 max-sm:px-5 py-12 lg:py-20 items-center"
       >
-        <div class="basis-1/2">
+        <div data-aos="fade-right" data-aos-offset="0" class="basis-1/2">
           <h6 class="text-primary text-lg">Upgrade</h6>
           <h2 class="max-lg:text-2xl text-4xl my-5 max-w-[50rem]">
             Upgrade Your Storage Layer
@@ -642,7 +653,7 @@
             </div>
           </div>
         </div>
-        <div class="basis-1/2">
+        <div data-aos="fade-left" data-aos-offset="0" class="basis-1/2">
           <img
             src="images/img-upgrade.png"
             alt=""
@@ -858,8 +869,13 @@
       src="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"
     ></script>
 
-    <!-- wow animation js  -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+    <!-- AOS animation script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
+
+    <!-- slick slider initialization -->
     <script>
       $(document).ready(function () {
         $(".card-slider").slick({
